@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legends of Elarion - GM Screen</title>
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        background: linear-gradient(to bottom, #1c1c1c, #3a3a3a);
+        color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+    h1, h2 {
+        text-align: center;
+        color: #ffcc00;
+    }
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding: 20px;
+    }
+    .card {
+        background: rgba(0,0,0,0.7);
+        border: 2px solid #ffcc00;
+        border-radius: 15px;
+        padding: 15px;
+        margin: 10px;
+        width: 300px;
+    }
+    .card h3 {
+        margin-top: 0;
+        color: #ff9900;
+    }
+    .stats, .skills {
+        margin-bottom: 10px;
+    }
+    .enemy-selector {
+        text-align: center;
+        margin: 20px;
+    }
+    select, button {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+    }
+    button {
+        background-color: #ffcc00;
+        color: #1c1c1c;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff9900;
+    }
+</style>
+</head>
+<body>
+
+<h1>Legends of Elarion - GM Screen</h1>
+
+<div class="container" id="party">
+    <!-- Party members will go here -->
+</div>
+
+<div class="enemy-selector">
+    <h2>Enemy Slots</h2>
+    <label for="enemyCount">Select number of enemies:</label>
+    <select id="enemyCount">
+        <option value="1">1 Enemy</option>
+        <option value="2">2 Enemies</option>
+        <option value="3">3 Enemies</option>
+    </select>
+    <button onclick="spawnEnemies()">Spawn Enemies</button>
+</div>
+
+<div class="container" id="enemies">
+    <!-- Enemies will appear here -->
+</div>
+
+<script>
+const partyMembers = [
+    {name: 'Geo', class: 'Warrior', race: 'Human', level: 5, hp: 120, mp: 20, skills: ['Slash', 'Shield Block', 'Battle Cry']},
+    {name: 'Kyle', class: 'Mage', race: 'Elf', level: 5, hp: 80, mp: 150, skills: ['Fireball', 'Ice Shard', 'Teleport']},
+    {name: 'Alex', class: 'Rogue', race: 'Halfling', level: 5, hp: 90, mp: 50, skills: ['Backstab', 'Stealth', 'Poison Dart']},
+    {name: 'Aiden', class: 'Cleric', race: 'Dwarf', level: 5, hp: 100, mp: 120, skills: ['Heal', 'Smite', 'Protect']},
+    {name: 'David', class: 'Ranger', race: 'Human', level: 5, hp: 95, mp: 60, skills: ['Arrow Shot', 'Trap', 'Eagle Eye']}
+];
+
+const enemyPool = [
+    {name: 'Goblin', hp: 50, attack: 10},
+    {name: 'Orc', hp: 80, attack: 15},
+    {name: 'Skeleton', hp: 40, attack: 12},
+    {name: 'Troll', hp: 120, attack: 20},
+    {name: 'Dragon Whelp', hp: 200, attack: 30}
+];
+
+function displayParty() {
+    const container = document.getElementById('party');
+    container.innerHTML = '';
+    partyMembers.forEach(member => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+            <h3>${member.name} - ${member.class}</h3>
+            <div class="stats">
+                <p>Race: ${member.race}</p>
+                <p>Level: ${member.level}</p>
+                <p>HP: ${member.hp}</p>
+                <p>MP: ${member.mp}</p>
+            </div>
+            <div class="skills">
+                <strong>Skills:</strong>
+                <ul>${member.skills.map(skill => `<li>${skill}</li>`).join('')}</ul>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function spawnEnemies() {
+    const count = parseInt(document.getElementById('enemyCount').value);
+    const container = document.getElementById('enemies');
+    container.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+        const enemy = enemyPool[Math.floor(Math.random() * enemyPool.length)];
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+            <h3>${enemy.name}</h3>
+            <p>HP: ${enemy.hp}</p>
+            <p>Attack: ${enemy.attack}</p>
+        `;
+        container.appendChild(card);
+    }
+}
+
+displayParty();
+</script>
+
+</body>
+</html>
